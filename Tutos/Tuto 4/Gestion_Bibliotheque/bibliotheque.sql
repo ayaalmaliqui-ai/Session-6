@@ -141,3 +141,53 @@ SELECT categorie_id, COUNT(*) AS nombre_livres
 FROM livres
 GROUP BY categorie_id
 HAVING COUNT(*) > 2;
+
+-- 21. Afficher le titre de chaque livre avec le nom de sa catégorie.
+SELECT livres.titre, categories.nom
+FROM livres
+INNER JOIN categories
+ON livres.categorie_id = categories.id;
+
+-- 22. Afficher les livres appartenant à la catégorie « Informatique ».
+SELECT livres.*
+FROM livres
+INNER JOIN categories
+ON livres.categorie_id = categories.id
+WHERE categories.nom = 'Informatique';
+
+-- 23. Afficher les livres disponibles avec le nom de leur catégorie.
+SELECT livres.titre, livres.auteur, categories.nom
+FROM livres
+INNER JOIN categories
+ON livres.categorie_id = categories.id
+WHERE livres.disponible = 1;
+
+-- 24. Afficher le titre, l’auteur et le nom de la catégorie
+-- des livres publiés après 2020.
+SELECT livres.titre, livres.auteur, categories.nom
+FROM livres
+INNER JOIN categories
+ON livres.categorie_id = categories.id
+WHERE livres.annee_publication > 2020;
+
+-- 25. Afficher le nombre de livres appartenant à chaque catégorie.
+SELECT categories.nom, COUNT(livres.id) AS nombre_livres
+FROM categories
+INNER JOIN livres
+ON categories.id = livres.categorie_id
+GROUP BY categories.id, categories.nom;
+
+-- 26. Afficher les catégories (nom) qui possèdent plus de deux livres.
+SELECT categories.nom, COUNT(livres.id) AS nombre_livres
+FROM categories
+INNER JOIN livres
+ON categories.id = livres.categorie_id
+GROUP BY categories.id, categories.nom
+HAVING COUNT(livres.id) > 2;
+
+-- 27. Afficher les catégories (nom) qui ne possèdent aucun livre.
+SELECT categories.nom
+FROM categories
+LEFT JOIN livres
+ON categories.id = livres.categorie_id
+WHERE livres.id IS NULL;
