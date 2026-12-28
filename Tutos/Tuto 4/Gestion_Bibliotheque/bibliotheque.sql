@@ -185,9 +185,3 @@ ON categories.id = livres.categorie_id
 GROUP BY categories.id, categories.nom
 HAVING COUNT(livres.id) > 2;
 
--- 27. Afficher les catégories (nom) qui ne possèdent aucun livre.
-SELECT categories.nom
-FROM categories
-LEFT JOIN livres
-ON categories.id = livres.categorie_id
-WHERE livres.id IS NULL;
